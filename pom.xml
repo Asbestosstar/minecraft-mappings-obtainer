@@ -1,0 +1,38 @@
+<project xmlns="https://maven.apache.org/POM/4.0.0" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.asbestosstar</groupId>
+  <artifactId>minecraft-mappings-obtainer</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  
+  
+  	<dependencies>
+		<dependency>
+			<groupId>org.javassist</groupId>
+			<artifactId>javassist</artifactId>
+			<version>3.30.2-GA</version>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/org.jboss/jboss-dmr -->
+		<dependency>
+			<groupId>org.jboss</groupId>
+			<artifactId>jboss-dmr</artifactId>
+			<version>1.7.0.Final</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.asbestosstar</groupId>
+			<artifactId>structurelib</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.asbestosstar</groupId>
+			<artifactId>AssistMerger</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.asbestosstar</groupId>
+			<artifactId>AssistRemapper</artifactId>
+			<version>1.1-SNAPSHOT</version>
+		</dependency>
+  </dependencies>
+  
+</project>
