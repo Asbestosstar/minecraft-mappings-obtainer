@@ -44,7 +44,12 @@ public class MappingsObtainer {
 	public MappingsObtainer(String version, MinecraftSide side) {
 		this.version = version;
 		this.side = side;
+		game_jar = getGameInputStream(version,side);
+		this.getInput();
 
+	}
+
+	public InputStream getGameInputStream(String version, MinecraftSide side) {
 		try {
 			ModelNode launcher_manifest = ModelNode.fromJSONStream(MappingsObtainerUtils
 					.getFileInputStream("https://launchermeta.mojang.com/mc/game/version_manifest.json"));
@@ -80,7 +85,6 @@ public class MappingsObtainer {
 					// Convert the ByteArrayOutputStream to a ByteArrayInputStream
 					ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(
 							byteArrayOutputStream.toByteArray());
-					game_jar = byteArrayInputStream;
 					try {
 						byteArrayOutputStream.close();
 						cjar.close();
@@ -89,6 +93,7 @@ public class MappingsObtainer {
 						// TODO Auto-generated catch block
 						e.printStackTrace();
 					}
+					return byteArrayInputStream;
 				}
 
 			}
@@ -102,16 +107,17 @@ public class MappingsObtainer {
 			}
 
 			if (jar_download != null) {
-				game_jar = MappingsObtainerUtils.getFileInputStream(jar_download);
+				return MappingsObtainerUtils.getFileInputStream(jar_download);
 			} else {
 				logger.error("Could not find jar download url");
 			}
 		}
-
-		this.getInput();
-
+		return null;
 	}
-
+	
+	
+	
+	
 	public boolean getIsSnapShot() { // Not best way to do this but it is fine for what
 		if (version.contains(".")) {
 			return false;
@@ -190,6 +196,7 @@ public class MappingsObtainer {
 		getFeather();
 		getQuilt();
 		getSpigot();
+		generateCombos();
 		// CraftBukkit soon
 		// Pigeon Soon
 		// blayyke_yarn soon
@@ -833,6 +840,65 @@ public class MappingsObtainer {
 		}
 
 	}
+	
+	/**
+	 * Do not Call. Gets the ParchSrg and SpigotMoj mappings and puts them in the input map on supported versions
+	 */
+	public void generateCombos() {
+		
+		if(input.containsKey("srg")&&input.containsKey("sugarcane")) {
+			if(is_snapshot) {
+				generateParchSRG();
+			}else if(!isNewerThanVersion("1.16.4") && isNewerThanVersion("1.20.5")) {
+				generateParchSRG();
+			}
+			
+		}
+		
+		
+		
+		if(input.containsKey("spigot")&&!isNewerThanVersion("1.18")) {//I dont think they have for snapshots very much
+			generateSpigotMoj();
+		}
+		
+	}
+	/**
+	 * Do not Call. Gets the  SpigotMoj mappings and puts them in the input map on supported versions as spigotmoj
+	 */
+	public void generateSpigotMoj() {
+		// TODO Auto-generated method stub
+		logger.info("Getting SpigotMoj");
+		Mappings spigot = input.get("spigot");
+		Mappings sugarcane = input.get("sugarcane");
+		Mappings spigotmoj = new PDMEMappings();
+		spigotmoj.getClasses().putAll(spigot.getClasses());
+		spigotmoj.getDefs().putAll(sugarcane.getDefs());
+		spigotmoj.getVars().putAll(sugarcane.getVars());
+		spigotmoj.getParams().putAll(sugarcane.getParams());//I dont think this is really needed but its fine i guesss
+		spigotmoj.parseSubClasses();
+		spigotmoj.refreshReverse();
+		input.put("spigotmoj", spigotmoj);
+	}
+	/**
+	 * Do not Call. Gets the  ParchSRG mappings and puts them in the input map on supported versions as parchsrg
+	 */
+	public void generateParchSRG() {
+		// TODO Auto-generated method stub
+		logger.info("Getting ParchSRG");
+		Mappings srg = input.get("srg");
+		Mappings sugarcane = input.get("sugarcane");
+		Mappings parchsrg = new PDMEMappings();
+		parchsrg.getClasses().putAll(sugarcane.getClasses());
+		parchsrg.getDefs().putAll(srg.getDefs());
+		parchsrg.getVars().putAll(srg.getVars());
+		parchsrg.getParams().putAll(sugarcane.getParams());//I dont think this is really needed but its fine i guesss
+		parchsrg.parseSubClasses();
+		parchsrg.refreshReverse();
+		input.put("parchsrg", parchsrg);
+	}
+	
+	
+	
 
 	public boolean isPre1() {
 		// TODO Auto-generated method stub

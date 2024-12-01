@@ -26,5 +26,8 @@ Supported Mappings:
 ``feather`` For Feather Mappings
 ``quilt`` For Quilt Mappings
 ``spigot`` For Spigot Mappings
+``sugarcane`` For Mojang Mappings/Parchment/Sugarcane
+``spigotmoj`` For Spigot Classnames and MojMap methods and fields. What Spigot uses for source 1.18+
+``parchsrg`` MojMap Classnames with SRG methods and fields. What MC Forge used on runtime 1.17-1.20.4. They also exist for 1.16.5 but were not used on runtime, instead 1.16.4 SRGs were used on runtime for this version.
 
 In the future I wish to Support CraftBukkit, Pigeon, Blayyke Yarn, Plasma, and Chaos Mappings.
