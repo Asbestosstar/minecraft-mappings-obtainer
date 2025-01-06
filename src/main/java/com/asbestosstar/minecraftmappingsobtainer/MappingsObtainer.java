@@ -29,7 +29,7 @@ public class MappingsObtainer {
 
 	public Map<String, Mappings> input = new HashMap<String, Mappings>();
 	public String version;
-	public boolean is_snapshot = getIsSnapShot();
+	public boolean is_snapshot;
 	public ModelNode version_json;
 	public InputStream game_jar; // Soon need to make both client and server especially for older versions
 	public Logger logger = Logger.getLogger("minecraft-mappings-obtainer", "MappingsObtainer");
@@ -46,7 +46,7 @@ public class MappingsObtainer {
 		this.side = side;
 		game_jar = getGameInputStream(version,side);
 		this.getInput();
-
+		is_snapshot = getIsSnapShot();
 	}
 
 	public InputStream getGameInputStream(String version, MinecraftSide side) {
