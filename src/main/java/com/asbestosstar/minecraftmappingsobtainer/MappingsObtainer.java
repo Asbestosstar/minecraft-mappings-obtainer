@@ -134,10 +134,18 @@ public class MappingsObtainer {
 
 		// Add 0s to versions like 1.21 1.20 etc
 		if (verio_split.length == 2) {
-			verio_split[2] = "0";
+			String[] ver = new String[3];
+			ver[0]=verio_split[0];
+			ver[1]=verio_split[1];
+			ver[2]="0";
+			verio_split = ver;
 		}
 		if (verion_split.length == 2) {
-			verion_split[2] = "0";
+			String[] ver = new String[3];
+			ver[0]=verion_split[0];
+			ver[1]=verion_split[1];
+			ver[2]="0";
+			verion_split = ver;
 		}
 		if (versio.contains(".") && version.contains(".")) {
 			if (verio_split[0].length() > verion_split[0].length()) {
