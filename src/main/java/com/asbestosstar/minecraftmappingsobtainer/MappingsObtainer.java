@@ -30,10 +30,19 @@ public class MappingsObtainer {
 	public Map<String, Mappings> input = new HashMap<String, Mappings>();
 	public String version;
 	public boolean is_snapshot;
-	public ModelNode version_json;
 	public InputStream game_jar; // Soon need to make both client and server especially for older versions
 	public Logger logger = Logger.getLogger("minecraft-mappings-obtainer", "MappingsObtainer");
 	public MinecraftSide side;
+	
+	/**
+	 * The Version JSON. May be null. So use getVersionJSON() to make sure its not
+	 */
+	public ModelNode version_json;
+	
+	/**
+	 * The Version Maven Pom. May be null. So use getPom() to make sure its not
+	 */
+	public McPom pom;
 
 	/**
 	 * The Minecraft Version String
@@ -44,12 +53,15 @@ public class MappingsObtainer {
 	public MappingsObtainer(String version, MinecraftSide side) {
 		this.version = version;
 		this.side = side;
-		game_jar = getGameInputStream(version,side);
-		this.getInput();
 		is_snapshot = getIsSnapShot();
+		game_jar = getGameInputStream();
+		this.getInput();
 	}
 
-	public InputStream getGameInputStream(String version, MinecraftSide side) {
+	public ModelNode getVersionJSON() {
+		if(this.version_json!=null) {
+			return this.version_json;
+		}
 		try {
 			ModelNode launcher_manifest = ModelNode.fromJSONStream(MappingsObtainerUtils
 					.getFileInputStream("https://launchermeta.mojang.com/mc/game/version_manifest.json"));
@@ -65,7 +77,25 @@ public class MappingsObtainer {
 			logger.fatal("Failed to download version manifest");
 			e.printStackTrace();
 		}
-
+		return this.version_json;
+	}
+	
+	/**
+	 * Gets the Maven Pom
+	 * @return the pom
+	 */
+	public McPom getPom() {
+		if(this.pom!=null) {
+			return pom;
+		}else {
+			this.pom=new McPom(version,this.getVersionJSON());
+			return pom;
+		}
+	}
+	
+	
+	
+	public InputStream getGameInputStream() {
 		logger.info("Downloading jar");
 
 		ModelNode subjarnode = version_json.get("downloads");
