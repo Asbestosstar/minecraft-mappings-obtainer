@@ -7,9 +7,9 @@ import com.asbestosstar.assistremapper.mappings.PDMEMappings;
 
 public class MappingConverter {
 
-    private final String version;
-    final MappingsObtainer client;
-    final MappingsObtainer server;
+    public String version;
+    public MappingsObtainer client;
+    public MappingsObtainer server;
 
     public MappingConverter(String version) {
         this.version = version;

@@ -162,84 +162,19 @@ public class MappingsObtainer {
 	}
 
 	public boolean isVersionLessThan1_3_12w18a() {
-		if(this.isPre1()) {return true;}
-		if(this.version.contains(".")) {
-		if(this.isNewerThanVersion("1.2.6")) {
-			return true;
-		}
-		}else if (this.getIsSnapShot()){
-			if (this.isNewerThanVersion("12w18b")) {
-				return true;
-			}
-		}
-		return false;
+		return VersionUtils.isVersionLessThan1_3_12w18a(version);
 	}
 
-
 	public boolean getIsSnapShot() { // Not best way to do this but it is fine for what
-		if (version.contains(".")) {
-			return false;
-		}
-		return true;
+		return VersionUtils.getIsSnapShot(version);
 	}
 
 	// only currently works for point versions OR snapshots but not a snapshot
 	// compared to a point version
 	public boolean isNewerThanVersion(String versio) {
-//Not perfect but its not really like we are usingthis for beta, mainly for just fabric vs legacy fabric intermediary
-		String[] verio_split = versio.split("\\.");
-		String[] verion_split = version.split("\\.");
-
-		// Add 0s to versions like 1.21 1.20 etc
-		if (verio_split.length == 2) {
-			String[] ver = new String[3];
-			ver[0]=verio_split[0];
-			ver[1]=verio_split[1];
-			ver[2]="0";
-			verio_split = ver;
-		}
-		if (verion_split.length == 2) {
-			String[] ver = new String[3];
-			ver[0]=verion_split[0];
-			ver[1]=verion_split[1];
-			ver[2]="0";
-			verion_split = ver;
-		}
-		if (versio.contains(".") && version.contains(".")) {
-			if (verio_split[0].length() > verion_split[0].length()) {
-				return true;
-			} else if (verio_split[0].length() < verion_split[0].length()) {
-				return false;
-			}
-
-			if (verio_split[1].length() > verion_split[1].length()) {
-				return true;
-			} else if (verio_split[1].length() < verion_split[1].length()) {
-				return false;
-			}
-
-			if (verio_split.length >= 3) {
-				if (verion_split.length >= 3) {
-					if (verio_split[2].length() > verion_split[2].length()) {// Technically catches pres but thats fine
-						return true;
-					} else if (verio_split[2].length() < verion_split[2].length()) {
-						return false;
-					}
-				} else {
-					return true;
-				}
-			}
-		} else {
-			logger.error("Tried to compare a snapshot to release");
-		}
-		// 使用 String.compare 比较两个版本字符串
-
-		int result = versio.compareTo(version);
-
-		// 如果 version1 大于或等于 version2，则返回 true
-
-		return result >= 0;
+		return VersionUtils.isNewerThanVersion(version,versio);
 	}
+
 
 	/**
 	 * Do not Call. Finds all the known mappings and puts them into inputs the field
