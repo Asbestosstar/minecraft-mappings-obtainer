@@ -33,7 +33,8 @@ public class MappingsObtainer {
 	public InputStream game_jar; // Soon need to make both client and server especially for older versions
 	public Logger logger = Logger.getLogger("minecraft-mappings-obtainer", "MappingsObtainer");
 	public MinecraftSide side;
-
+	
+	
 	/**
 	 * The Version JSON. May be null. So use getVersionJSON() to make sure its not
 	 */
@@ -372,7 +373,8 @@ public class MappingsObtainer {
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
 				logger.info("Fabric Intermediary not found (common for versions before 1.8) or Failed to download");
-				e.printStackTrace();
+				//e.printStackTrace();
+				System.out.println(e.getLocalizedMessage());
 			}
 		}
 
@@ -397,8 +399,9 @@ public class MappingsObtainer {
 						MappingsObtainerUtils.getFileFromJarInputStream(downloaded_jar, "mappings/mappings.tiny")));
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				//e.printStackTrace();
 				logger.error("Failed to get mappings from Jar");
+				System.out.println(e.getLocalizedMessage());
 			}
 		} else {
 			logger.info(
@@ -426,8 +429,9 @@ public class MappingsObtainer {
 						MappingsObtainerUtils.getFileFromJarInputStream(downloaded_jar, "mappings/mappings.tiny")));
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
-				logger.error("Failed to get mappings from Jar");
+				//e.printStackTrace();
+				logger.error("Failed to get Hashed Moj mappings from Jar");
+				System.out.println(e.getLocalizedMessage());
 			}
 		} else {
 			logger.info(
@@ -454,8 +458,10 @@ public class MappingsObtainer {
 						MappingsObtainerUtils.getFileFromJarInputStream(downloaded_jar, "mappings/mappings.tiny")));
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
-				logger.error("Failed to get mappings from Jar");
+				//e.printStackTrace();
+				logger.error("Failed to get mappings from Calamus Jar");
+				System.out.println(e.getLocalizedMessage());
+
 			}
 		} else {
 			logger.info(
@@ -595,8 +601,9 @@ public class MappingsObtainer {
 
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				//e.printStackTrace();
 				logger.info("Error Downloading Yarn Mappings.");
+				System.out.println(e.getLocalizedMessage());
 			}
 
 		}
@@ -641,8 +648,9 @@ public class MappingsObtainer {
 
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				//e.printStackTrace();
 				logger.info("Error Downloading Feather Mappings.");
+				System.out.println(e.getLocalizedMessage());
 			}
 
 		}
@@ -686,8 +694,9 @@ public class MappingsObtainer {
 
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				//e.printStackTrace();
 				logger.info("Error Downloading Quilt Mappings.");
+				System.out.println(e.getLocalizedMessage());
 			}
 
 		}
@@ -752,7 +761,10 @@ public class MappingsObtainer {
 						game_jar));
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				//e.printStackTrace();
+				System.out.println("Error getting SRG mappings");
+				System.out.println(e.getLocalizedMessage());
+
 			}
 
 		} // Currently only doing 1.12 and newer
@@ -765,7 +777,9 @@ public class MappingsObtainer {
 						MappingsObtainerUtils.getFileFromJarInputStream(downloaded_jar, "conf/joined.srg"), game_jar));
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				//e.printStackTrace();
+				System.out.println("Problem getting SRG");
+				System.out.println(e.getLocalizedMessage());
 			}
 
 		} // Stop at 1.7.1 for now
@@ -822,7 +836,9 @@ public class MappingsObtainer {
 
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				//e.printStackTrace();
+				System.out.println("Error getting MCP mappings");
+				System.out.println(e.getLocalizedMessage());
 			}
 
 			if (latest_mcp != null) {
@@ -839,7 +855,8 @@ public class MappingsObtainer {
 					input.put("mcp", new MCPCSVNewer(input.get("srg"), fields, methods, params));
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
-					e.printStackTrace();
+					System.out.println("Problem with getting mcp mappings");
+					System.out.println(e.getLocalizedMessage());
 				}
 			}
 
@@ -859,7 +876,9 @@ public class MappingsObtainer {
 				input.put("mcp", new MCPCSVNewer(input.get("srg"), fields, methods, params));
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				System.out.println("Problem getting MCP mappings");
+				System.out.println(e.getLocalizedMessage());
+				//e.printStackTrace();
 			}
 
 		}
@@ -901,7 +920,8 @@ public class MappingsObtainer {
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			logger.info("No Spigot Mappings for this version");
-			e.printStackTrace();
+			System.out.println(e.getLocalizedMessage());
+			//e.printStackTrace();
 		}
 
 	}
