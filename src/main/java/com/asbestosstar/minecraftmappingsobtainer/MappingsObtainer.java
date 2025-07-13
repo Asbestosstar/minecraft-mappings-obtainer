@@ -33,12 +33,12 @@ public class MappingsObtainer {
 	public InputStream game_jar; // Soon need to make both client and server especially for older versions
 	public Logger logger = Logger.getLogger("minecraft-mappings-obtainer", "MappingsObtainer");
 	public MinecraftSide side;
-	
+
 	/**
 	 * The Version JSON. May be null. So use getVersionJSON() to make sure its not
 	 */
 	public ModelNode version_json;
-	
+
 	/**
 	 * The Version Maven Pom. May be null. So use getPom() to make sure its not
 	 */
@@ -46,9 +46,9 @@ public class MappingsObtainer {
 
 	/**
 	 * The Minecraft Version String
-	 * 
+	 *
 	 * @param version
-	 * @param side    The side. For 1.3+ common use CLIENT
+	 * @param side    The side. For 1.3+ common use CLIENT or COMMON_1_3
 	 */
 	public MappingsObtainer(String version, MinecraftSide side) {
 		this.version = version;
@@ -79,7 +79,7 @@ public class MappingsObtainer {
 		}
 		return this.version_json;
 	}
-	
+
 	/**
 	 * Gets the Maven Pom
 	 * @return the pom
@@ -92,22 +92,37 @@ public class MappingsObtainer {
 			return pom;
 		}
 	}
-	
-	
-	
+
+
+
 	public InputStream getGameInputStream() {
 		logger.info("Downloading jar");
 
-		ModelNode subjarnode = version_json.get("downloads");
+		ModelNode subjarnode = this.getVersionJSON().get("downloads");
 		String jar_download;
-		if (!isPre1() && !isNewerThanVersion("1.2.6") || getIsSnapShot()) {
+		if (!isPre1() && !isVersionLessThan1_3_12w18a() || getIsSnapShot() && side.equals(MinecraftSide.COMMON_1_3)) {
 			String sjars = subjarnode.get("server").get("url").asString();
 			String cjars = subjarnode.get("client").get("url").asString();
 			if (sjars != null && cjars != null) {
-				InputStream cjar = MappingsObtainerUtils.getFileInputStream(cjars);
-				InputStream sjar = MappingsObtainerUtils.getFileInputStream(sjars);
+				InputStream cjar = null;
+				InputStream sjar = null;
+				if(!side.equals(MinecraftSide.SERVER)) {
+				cjar = MappingsObtainerUtils.getFileInputStream(cjars);
+				}
+				
+				if(!side.equals(MinecraftSide.CLIENT)) {
+				sjar = MappingsObtainerUtils.getFileInputStream(sjars);
+				}
 				logger.info("Merging Jars");
 
+				if(cjar!=null&&side.equals(MinecraftSide.CLIENT)) {
+					return cjar;
+				}
+				if(sjar!=null&&side.equals(MinecraftSide.SERVER)) {
+					return sjar;
+				}		
+				
+				
 				if (cjar != null && sjar != null) {
 					// Use a ByteArrayOutputStream to capture the output from AssistMerger
 					ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -144,10 +159,22 @@ public class MappingsObtainer {
 		}
 		return null;
 	}
-	
-	
-	
-	
+
+	public boolean isVersionLessThan1_3_12w18a() {
+		if(this.isPre1()) {return true;}
+		if(this.version.contains(".")) {
+		if(this.isNewerThanVersion("1.2.6")) {
+			return true;
+		}
+		}else if (this.getIsSnapShot()){
+			if (this.isNewerThanVersion("12w18b")) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+
 	public boolean getIsSnapShot() { // Not best way to do this but it is fine for what
 		if (version.contains(".")) {
 			return false;
@@ -878,27 +905,27 @@ public class MappingsObtainer {
 		}
 
 	}
-	
+
 	/**
 	 * Do not Call. Gets the ParchSrg and SpigotMoj mappings and puts them in the input map on supported versions
 	 */
 	public void generateCombos() {
-		
+
 		if(input.containsKey("srg")&&input.containsKey("sugarcane")) {
 			if(is_snapshot) {
 				generateParchSRG();
 			}else if(!isNewerThanVersion("1.16.4") && isNewerThanVersion("1.20.5")) {
 				generateParchSRG();
 			}
-			
+
 		}
-		
-		
-		
+
+
+
 		if(input.containsKey("spigot")&&!isNewerThanVersion("1.18")) {//I dont think they have for snapshots very much
 			generateSpigotMoj();
 		}
-		
+
 	}
 	/**
 	 * Do not Call. Gets the  SpigotMoj mappings and puts them in the input map on supported versions as spigotmoj
@@ -934,9 +961,9 @@ public class MappingsObtainer {
 		parchsrg.refreshReverse();
 		input.put("parchsrg", parchsrg);
 	}
-	
-	
-	
+
+
+
 
 	public boolean isPre1() {
 		// TODO Auto-generated method stub
