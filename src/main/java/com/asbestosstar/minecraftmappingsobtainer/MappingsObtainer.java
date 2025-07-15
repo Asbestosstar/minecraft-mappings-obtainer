@@ -51,12 +51,24 @@ public class MappingsObtainer {
 	 * @param version
 	 * @param side    The side. For 1.3+ common use CLIENT or COMMON_1_3
 	 */
-	public MappingsObtainer(String version, MinecraftSide side) {
+	public MappingsObtainer(String version, MinecraftSide side,boolean cargar_mappings) {
 		this.version = version;
 		this.side = side;
 		is_snapshot = getIsSnapShot();
 		game_jar = getGameInputStream();
+		if(cargar_mappings) {
 		this.getInput();
+		}
+	}
+	
+	/**
+	 * The Minecraft Version String
+	 *
+	 * @param version
+	 * @param side    The side. For 1.3+ common use CLIENT or COMMON_1_3
+	 */
+	public MappingsObtainer(String version, MinecraftSide side) {
+		this(version,side,true);
 	}
 
 	public ModelNode getVersionJSON() {
@@ -71,9 +83,20 @@ public class MappingsObtainer {
 					version_json = ModelNode
 							.fromJSONStream(MappingsObtainerUtils.getFileInputStream(vers.get("url").asString()));
 				}
+
+				
+				
 			}
 
-		} catch (IOException e) {
+			
+			if(version_json==null) {
+				String omni_url="https://meta.omniarchive.uk/versions/v1/"+version+".json";
+				version_json = ModelNode
+						.fromJSONStream(MappingsObtainerUtils.getFileInputStream(omni_url));
+			}//TODO 404
+			
+			
+		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			logger.fatal("Failed to download version manifest");
 			e.printStackTrace();

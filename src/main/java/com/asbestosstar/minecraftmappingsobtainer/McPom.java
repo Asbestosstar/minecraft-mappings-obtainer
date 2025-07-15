@@ -17,12 +17,25 @@ public class McPom {
 		java_version=node.get("javaVersion").get("majorVersion").asInt();
 		for(ModelNode sub:node.get("libraries").asList()) {
 		String dep =	sub.get("downloads").get("name").asString();
+		if(!dep.equals("undefined")) {
+		System.out.println(dep);
 		String[] split = dep.split(":");
 		String enlance = sub.get("downloads").get("artifact").get("url").asString();
 		String path = sub.get("downloads").get("artifact").get("path").asString();
 		int size = sub.get("downloads").get("artifact").get("size").asInt();
 		String sha1 = sub.get("downloads").get("artifact").get("sha1").asString();
-		deps.add(new Dep(split[0],split[1],split[2],enlance,size,path,sha1));
+		
+		String group=split[0];
+		//System.out.println(group);
+		String artefact=split[1];
+		//System.out.println(artefact);
+		String vers=split[2];
+		//System.out.println(vers);
+		
+		deps.add(new Dep(group,artefact,vers,enlance,size,path,sha1));
+		}
+		
+		
 		}
 		main_class=node.get("mainClass").asString(); 
 		this.game_version=game_version;

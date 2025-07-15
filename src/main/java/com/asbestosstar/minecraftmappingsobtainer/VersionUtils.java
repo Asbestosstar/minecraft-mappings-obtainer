@@ -89,7 +89,7 @@ public class VersionUtils {
 				return true;
 			}
 		} else if (VersionUtils.getIsSnapShot(version)) {
-			if (VersionUtils.isNewerThanVersion(version, "12w18b")) {
+			if (VersionUtils.isNewerThanVersion(version, "12w18")) {
 				return true;
 			}
 		}
