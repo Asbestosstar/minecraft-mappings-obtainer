@@ -124,7 +124,7 @@ public class MappingsObtainer {
 
 		ModelNode subjarnode = this.getVersionJSON().get("downloads");
 		String jar_download;
-		if (!isPre1() && !isVersionLessThan1_3_12w18a() || getIsSnapShot() && side.equals(MinecraftSide.COMMON_1_3)) {
+		if (!isPre1() && !isVersionLessThan1_3_12w30a() || getIsSnapShot() && side.equals(MinecraftSide.COMMON_1_3)) {
 			String sjars = subjarnode.get("server").get("url").asString();
 			String cjars = subjarnode.get("client").get("url").asString();
 			if (sjars != null && cjars != null) {
@@ -184,8 +184,8 @@ public class MappingsObtainer {
 		return null;
 	}
 
-	public boolean isVersionLessThan1_3_12w18a() {
-		return VersionUtils.isVersionLessThan1_3_12w18a(version);
+	public boolean isVersionLessThan1_3_12w30a() {
+		return VersionUtils.isVersionLessThan1_3_12w30a(version);
 	}
 
 	public boolean getIsSnapShot() { // Not best way to do this but it is fine for what
@@ -548,8 +548,10 @@ public class MappingsObtainer {
 								+ full_version + "-mergedv2.jar";
 						intmap = input.get("fabric-intermediary");
 						InputStream downloaded_jar = MappingsObtainerUtils.getFileInputStream(download_url);
+						logger.error("pre yarnfain");
 						Mappings yarnfain = new TinyV2(MappingsObtainerUtils.getFileFromJarInputStream(downloaded_jar,
 								"mappings/mappings.tiny"));
+						logger.error("pre yarnfain");
 						input.put("yarn", yarnfain);
 					}
 
@@ -810,7 +812,13 @@ public class MappingsObtainer {
 							"methods.csv");
 					downloaded_jar.reset();
 					InputStream params = MappingsObtainerUtils.getFileFromJarInputStream(downloaded_jar, "params.csv");
-					input.put("mcp", new MCPCSVNewer(input.get("srg"), fields, methods, params));
+			
+					
+					Mappings srg = input.get("srg");
+					if(srg!=null) {
+					input.put("mcp", new MCPCSVNewer(srg, fields, methods, params));
+					}
+				
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
 					System.out.println("Problem with getting mcp mappings");

@@ -80,7 +80,7 @@ public class VersionUtils {
 		return false;
 	}
 
-	public static boolean isVersionLessThan1_3_12w18a(String version) {
+	public static boolean isVersionLessThan1_3_12w30a(String version) {
 		if (VersionUtils.isPre1(version)) {
 			return true;
 		}
@@ -89,7 +89,7 @@ public class VersionUtils {
 				return true;
 			}
 		} else if (VersionUtils.getIsSnapShot(version)) {
-			if (VersionUtils.isNewerThanVersion(version, "12w18")) {
+			if (VersionUtils.isNewerThanVersion(version, "12w30")) {//no se si es 30A o B
 				return true;
 			}
 		}
