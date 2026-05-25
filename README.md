@@ -31,3 +31,13 @@ Supported Mappings:
 ``parchsrg`` MojMap Classnames with SRG methods and fields. What MC Forge used on runtime 1.17-1.20.4. They also exist for 1.16.5 but were not used on runtime, instead 1.16.4 SRGs were used on runtime for this version.
 
 In the future I wish to Support CraftBukkit, Pigeon, Blayyke Yarn, Plasma, and Chaos Mappings.
+
+
+
+
+## Repository moved to GitHub
+
+Due to the closure of Pagure.io, as discussed here: https://discussion.fedoraproject.org/t/decommissioning-of-pagure-io-anticipated-by-flock-2026/181997, this project has been moved from Pagure to GitHub:
+
+- Old: https://pagure.io/minecraft-mappings-obtainer 
+- New: https://github.com/Asbestosstar/minecraft-mappings-obtainer
